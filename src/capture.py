@@ -10,5 +10,5 @@ def capture_screen():
 
         print("Screenshot saved as screenshot.png")
 
-
-capture_screen()
+if name__ == "__main__":
+    capture_screen()
