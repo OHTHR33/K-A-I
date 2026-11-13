@@ -1,4 +1,5 @@
 import mss
+from pathlib import Path
 
 def capture_screen(output_path="screenshot.png", region=None):
     with mss.MSS() as sct:
@@ -12,9 +13,9 @@ def capture_screen(output_path="screenshot.png", region=None):
         screenshot = sct.grab(region)
 
         # save ss
-        mss.tools.to_png(screenshot.rgb, screenshot.size, output="screenshot.png")
+        mss.tools.to_png(screenshot.rgb, screenshot.size, output=output_path)
 
-        print(f"screenshot saved as {output_path}")
+        print(f"Screenshot saved as {Path(output_path).resolve()}")
 
 
 def capture_region(left, top, width, height, output_path="region.png"):
@@ -40,6 +41,7 @@ def capture_region(left, top, width, height, output_path="region.png"):
     capture_screen(output_path=output_path, region=region)  
 
 if __name__ == "__main__":
+    capture_screen()
     capture_region(200, 100, 800, 200)
 
 
