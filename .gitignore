@@ -26,3 +26,6 @@ dist/
 # Screenshots
 screenshot.png
 region.png
+
+# captures folder
+captures/*

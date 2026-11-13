@@ -42,7 +42,7 @@ def capture_region(left, top, width, height, output_path="region.png"):
 
 if __name__ == "__main__":
     capture_screen()
-    capture_region(200, 100, 800, 200)
+    capture_region(200, 150, 800, 200) # top value adjusted from 100 -> 150 to avoid unwanted text
 
 
 
