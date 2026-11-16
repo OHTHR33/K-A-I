@@ -57,24 +57,68 @@ def calculate_average_height(words):
 
     return total_height / len(words)
 
+def is_prompt_header(words):
+    # check if a text block is the games prompt heading
+    text = " ".join(word["text"] for word in words)
+    return text.upper().startswith("PROMPT")
+
+def is_footer(words):
+    text = " ".join(word["text"] for word in words).lower()
+    return "rarer" in text and "deeper" in text
+
+
+
 
 def identify_question_block(blocks):
-    # Identify the block with the largest average word height
-    highest_average = 0
-    question_block = None
+    question_blocks = []
+    header_bottom = None
+    footer_top = None
+
+    # find header and footer positions
+    for words in blocks.values():
+        if is_prompt_header(words):
+            header_bottom = max(
+                word["top"] + word["height"] for word in words
+            )
+
+        if is_footer(words):
+            footer_top = min(word["top"] for word in words)
+
+    # no header found, dont guess the question
+    if header_bottom is None:
+        return []
 
     for block_num, words in blocks.items():
-        average_height = calculate_average_height(words)
 
-        if average_height > highest_average:
-            highest_average = average_height
-            question_block = block_num
+        # skip header and footer
+        if is_prompt_header(words) or is_footer(words):
+            continue
 
-    return question_block
+        avg_height = calculate_average_height(words)
+        block_top = min(word["top"] for word in words)
+        block_bottom = max(
+            word["top"] + word["height"] for word in words
+        )
+
+        # skip anything above the header
+        if block_top < header_bottom:
+            continue
+
+        # skip anything below the footer
+        if footer_top is not None and block_bottom > footer_top:
+            continue
+
+        # keep blocks with larger text
+        if avg_height >= 15:
+            question_blocks.append(block_num)
+
+    return question_blocks
+
+
+
 
 
 def extract_question(image_path):
-    # Extract the most likely question from an image
     with Image.open(image_path) as image:
         data = pytesseract.image_to_data(
             image,
@@ -82,17 +126,21 @@ def extract_question(image_path):
         )
 
     blocks = group_ocr_blocks(data)
-    question_block = identify_question_block(blocks)
+    question_blocks = identify_question_block(blocks)
 
-    if question_block is None:
+    # No question blocks found
+    if not question_blocks:
         return None
 
-    question_words = [
-        word["text"]
-        for word in blocks[question_block]
-    ]
+    question_words = []
+
+    # Combine words from all selected blocks
+    for block_num in question_blocks:
+        for word in blocks[block_num]:
+            question_words.append(word["text"])
 
     return " ".join(question_words)
+
 
 
 def inspect_ocr_data(image_path):
