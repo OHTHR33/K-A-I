@@ -69,6 +69,7 @@ def is_footer(words):
 
 
 
+
 def identify_question_block(blocks):
     question_blocks = []
     header_bottom = None
@@ -77,12 +78,20 @@ def identify_question_block(blocks):
     # find header and footer positions
     for words in blocks.values():
         if is_prompt_header(words):
-            header_bottom = max(
+            bottom = max(
                 word["top"] + word["height"] for word in words
             )
 
+            # keep earliest header
+            if header_bottom is None or bottom < header_bottom:
+                header_bottom = bottom
+
         if is_footer(words):
-            footer_top = min(word["top"] for word in words)
+            top = min(word["top"] for word in words)
+
+            # keep earliest footer
+            if footer_top is None or top < footer_top:
+                footer_top = top
 
     # no header found, dont guess the question
     if header_bottom is None:
@@ -118,28 +127,46 @@ def identify_question_block(blocks):
 
 
 
+
+
+
 def extract_question(image_path):
     with Image.open(image_path) as image:
+        # try original image first
         data = pytesseract.image_to_data(
             image,
             output_type=pytesseract.Output.DICT
         )
 
-    blocks = group_ocr_blocks(data)
-    question_blocks = identify_question_block(blocks)
+        blocks = group_ocr_blocks(data)
+        question_blocks = identify_question_block(blocks)
 
-    # No question blocks found
+        # retry with preprocessing if needed
+        if not question_blocks:
+            processed_image = preprocess_image(image)
+
+            data = pytesseract.image_to_data(
+                processed_image,
+                output_type=pytesseract.Output.DICT
+            )
+
+            blocks = group_ocr_blocks(data)
+            question_blocks = identify_question_block(blocks)
+
+    # no question found
     if not question_blocks:
         return None
 
     question_words = []
 
-    # Combine words from all selected blocks
+    # combine selected blocks
     for block_num in question_blocks:
         for word in blocks[block_num]:
             question_words.append(word["text"])
 
     return " ".join(question_words)
+
+
 
 
 

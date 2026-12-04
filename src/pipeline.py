@@ -3,6 +3,15 @@ from src.ocr import extract_question
 from src.ai_client import generate_answers
 
 
+def detect_question(region=None):
+    # capture screen
+    image_path = "krillion_capture.png"
+    capture_screen(output_path=image_path, region=region)
+
+    # extract question
+    return extract_question(image_path)
+
+
 def process_question(client, cache, tracker, region=None):
     # capture screen
     image_path = "krillion_capture.png"
