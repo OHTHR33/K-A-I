@@ -1,38 +1,42 @@
-from src.ocr import extract_question
-from src.ocr import identify_question_block
+from pathlib import Path
+
+from src.ocr import extract_question, identify_question_block
+
+
+# get the test images folder
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 
 def test_short_question():
-    result = extract_question("captures/small.png")
+    result = extract_question(FIXTURES / "small.png")
 
     assert result == "Name a chemical element"
 
 def test_medium_question():
-    result = extract_question("captures/medium.png")
+    result = extract_question(FIXTURES / "medium.png")
 
     assert result == "Name a way a batter can reach first base"
 
 def test_large_question():
-    result = extract_question("captures/large.png")
+    result = extract_question(FIXTURES / "large.png")
 
     assert result == "Name a type of calculator (a kind, not a specific model)"
 
 def test_blank_image():
-    result = extract_question("captures/blank.png")
+    result = extract_question(FIXTURES / "blank.png")
 
     assert result is None
 
 def test_header_without_question():
-    result = extract_question("captures/header_only.png")
+    result = extract_question(FIXTURES / "header_only.png")
 
     assert result is None
 
 def test_footer_without_question():
-    result = extract_question("captures/footer_only.png")
+    result = extract_question(FIXTURES / "footer_only.png")
 
     assert result is None
 
-from src.ocr import identify_question_block
 
 
 def test_question_split_across_blocks():
@@ -97,7 +101,7 @@ def test_unwanted_large_text():
 
 
 def test_question_missing_header():
-    result = extract_question("captures/president.png")
+    result = extract_question(FIXTURES / "president.png")
 
     assert result == (
         "Name a U.S. president who served in the military "

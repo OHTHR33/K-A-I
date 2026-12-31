@@ -1,52 +1,36 @@
-# Python cache
+# python cache
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
-# Virtual environments
+# virtual environments
 .venv/
 venv/
-
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
-
-# IDE files
-.vscode/
-.idea/
-
-# Build outputs
-build/
-dist/
-*.egg-info/
-
-# Temporary files
-*.log
-
-# Screenshots
-screenshot.png
-region.png
-
-# captures folder
-captures/*
-
-# api key
-.env
-.env.*
-!.env.example
-
-# build files
-build/
-dist/
-*.spec
-
-# screenshots
-captures/
-krillion_capture.png
-region.png
-screenshot.png
 
 # api keys
 .env
 .env.*
 !.env.example
+
+# ide files
+.vscode/
+.idea/
+
+# build files
+build/
+dist/
+*.egg-info/
+*.spec
+
+# temp files
+*.log
+
+# screenshots
+captures/
+krillion_capture.png
+screenshot.png
+region.png
+
+# os files
+.DS_Store
+Thumbs.db

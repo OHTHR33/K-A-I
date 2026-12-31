@@ -100,15 +100,28 @@ Check that `eng` appears in the language list. The launcher uses the custom icon
 
 ### Tests
 
+### Tests
+
+Run the complete test suite from the repository root.
+
 ```powershell
 python -m pytest -v
 ```
 
-The API tests use mocked responses. The OCR integration tests require Tesseract and local sample images referenced by `tests/test_ocr.py`. The `captures/` directory is ignored by Git, so a fresh clone may lack those images. To run the non-OCR test files separately, use the following command.
+The project includes 36 automated tests covering:
 
-```powershell
-python -m pytest -v --ignore=tests/test_ocr.py
-```
+- AI response validation and caching
+- API request limits and usage tracking
+- Screen capture input validation
+- OCR question extraction
+- Overlay functionality
+- Region selection
+- Pipeline integration
+
+OCR test images are included in `tests/fixtures/`.
+
+Tesseract with English language data is required for OCR tests.
+API tests use mocked responses and do not consume API credits.
 
 ### Build the Windows ZIP
 
