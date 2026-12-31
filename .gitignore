@@ -34,3 +34,19 @@ captures/*
 .env
 .env.*
 !.env.example
+
+# build files
+build/
+dist/
+*.spec
+
+# screenshots
+captures/
+krillion_capture.png
+region.png
+screenshot.png
+
+# api keys
+.env
+.env.*
+!.env.example

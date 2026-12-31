@@ -1,0 +1,64 @@
+K-A-I
+Krillion AI Assistant
+Version 1.0.0
+
+----------------------------------------
+INSTALLATION
+----------------------------------------
+
+1. Extract the entire ZIP folder.
+2. Keep the _internal folder alongside K-A-I.exe.
+3. Follow the API setup instructions below.
+4. Launch K-A-I.exe.
+
+Python installation is not required.
+
+----------------------------------------
+OPENAI API SETUP
+----------------------------------------
+
+K-A-I requires your own OpenAI API key
+to generate AI answers.
+
+1. Visit https://platform.openai.com
+2. Create your own API project.
+3. Configure billing and spending controls.
+4. Generate an API key.
+5. Copy .env.example and rename the copy to .env
+6. Open .env using Notepad.
+7. Enter your API key after OPENAI_API_KEY=
+8. Save the file and restart K-A-I.
+
+Never share your API key or .env file.
+
+All API usage is billed to your own account.
+K-A-I does not provide API credits.
+
+----------------------------------------
+HOW TO USE
+----------------------------------------
+
+1. Open Krillion in your browser.
+2. Launch K-A-I.exe.
+3. Click Select Region.
+4. Draw a rectangle around the question area.
+5. Include the PROMPT heading and footer.
+6. Click Capture Screen.
+7. Check the detected question.
+8. Click Yes to generate answers or No to skip.
+
+Previously generated answers may be loaded
+from the session cache without another API call.
+
+----------------------------------------
+LIMITATIONS
+----------------------------------------
+
+- Maximum 20 counted API responses per session.
+- The session counter resets when restarted.
+- OCR accuracy depends on the selected region.
+- AI answers may be incorrect or unrecognised.
+- The interface may pause during processing.
+- API credentials are stored locally in plain text.
+
+----------------------------------------
