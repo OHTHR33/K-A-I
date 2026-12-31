@@ -125,13 +125,58 @@ def identify_question_block(blocks):
 
 
 
+def extract_question_psm6(image):
+    # read image as one block of text
+    text = pytesseract.image_to_string(
+        image,
+        config="--psm 6"
+    )
 
+    lines = text.splitlines()
+    question_lines = []
+    found_question = False
+
+    for line in lines:
+        line = line.strip()
+
+        # skip empty lines
+        if not line:
+            continue
+
+        lower_line = line.lower()
+
+        # skip prompt header
+        if lower_line.startswith("prompt"):
+            continue
+
+        # stop at footer
+        if "rarer" in lower_line and "deeper" in lower_line:
+            break
+
+        # find start of question
+        if not found_question:
+            if not lower_line.startswith("name "):
+                continue
+
+            found_question = True
+
+        question_lines.append(line)
+
+    # join question lines
+    question = " ".join(" ".join(question_lines).split())
+
+    # reject incomplete questions
+    if len(question.split()) < 3:
+        return None
+
+    return question
 
 
 
 
 def extract_question(image_path):
     with Image.open(image_path) as image:
+
         # try original image first
         data = pytesseract.image_to_data(
             image,
@@ -153,9 +198,9 @@ def extract_question(image_path):
             blocks = group_ocr_blocks(data)
             question_blocks = identify_question_block(blocks)
 
-    # no question found
-    if not question_blocks:
-        return None
+        # last attempt using psm 6
+        if not question_blocks:
+            return extract_question_psm6(image)
 
     question_words = []
 

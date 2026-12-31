@@ -94,3 +94,12 @@ def test_unwanted_large_text():
     result = identify_question_block(blocks)
 
     assert result == [2]
+
+
+def test_question_missing_header():
+    result = extract_question("captures/president.png")
+
+    assert result == (
+        "Name a U.S. president who served in the military "
+        "(militia, reserves and home guards count)"
+    )

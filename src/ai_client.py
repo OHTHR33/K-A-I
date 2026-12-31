@@ -86,15 +86,25 @@ def generate_answers(client, question, cache, tracker):
     # get 5 possible answers
     response = client.responses.create(
         model="gpt-4o-mini",
+        
         instructions=(
-            "You are a trivia assistant. "
-            "Give exactly 5 short, factually correct answers. "
-            "Prefer less obvious answers where possible. "
-            "Return your response as a valid JSON object. "
+            "You are an expert trivia assistant for Krillion. "
+            "The game rewards uncommon but valid answers. "
+            "Your goal is to suggest 5 rare, obscure, factually correct answers. "
+            "Prioritise answers that most players would not think of. "
+            "Avoid obvious, mainstream or commonly known answers. "
+            "Explore lesser-known historical, regional, cultural and specialist examples. "
+            "Every answer must match the question exactly. "
+            "Use specific, recognised names rather than invented terms. "
+            "Do not sacrifice factual accuracy for obscurity. "
+            "Keep each answer as short as possible. "
+            "Return answers that would be considered a One in a Krillion answer. "
+            "Return exactly 5 distinct answers as a valid JSON object. "
             'Use this format: {"answers": ["answer1", "answer2", '
             '"answer3", "answer4", "answer5"]}. '
-            "Do not include any extra text."
+            "Return JSON only, with no explanations."
         ),
+
         input=f"Return your answer as JSON for this question: {question}",
         text={"format": {"type": "json_object"}},
         max_output_tokens=200,
